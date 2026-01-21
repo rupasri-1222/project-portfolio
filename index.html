@@ -4,64 +4,144 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Rupasri Darsi | Project Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
+    /* ----- Global ----- */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
-      font-family: Arial, Helvetica, sans-serif;
-      background-color: #f4f6f8;
-      margin: 0;
-      padding: 40px;
-      color: #333;
-    }
-    h1 {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #fbc2eb, #a18cd1);
       color: #1f2933;
-      margin-bottom: 5px;
+      overflow-x: hidden;
+      position: relative;
+      min-height: 100vh;
+    }
+
+    /* ----- Floating Particles ----- */
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.4);
+      pointer-events: none;
+      animation: float 20s linear infinite;
+    }
+    @keyframes float {
+      0% { transform: translateY(0) translateX(0); opacity: 0.3; }
+      50% { opacity: 0.6; }
+      100% { transform: translateY(-1200px) translateX(100px); opacity: 0; }
+    }
+
+    /* ----- Container ----- */
+    .container {
+      max-width: 1000px;
+      margin: auto;
+      padding: 80px 20px 50px 20px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ----- Headers ----- */
+    h1 {
+      font-size: 3rem;
+      text-align: center;
+      background: linear-gradient(90deg, #ff6a00, #ee0979, #ff6a00);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 15px rgba(255,255,255,0.5);
+      animation: fadeInDown 1s ease-out;
     }
     h2 {
-      color: #374151;
-      margin-top: 40px;
+      text-align: center;
+      font-size: 2rem;
+      margin: 30px 0;
+      color: #fff;
+      text-shadow: 0 0 10px rgba(255,255,255,0.3);
+      animation: fadeIn 1s ease-out 0.5s forwards;
+      opacity: 0;
     }
-    p {
-      line-height: 1.6;
+    p.subtitle {
+      text-align:center;
+      margin-bottom: 40px;
+      font-weight: 600;
+      color: #fff;
+      text-shadow: 0 0 8px rgba(255,255,255,0.4);
+      animation: fadeIn 1s ease-out 0.7s forwards;
+      opacity: 0;
     }
-    .container {
-      max-width: 900px;
-      margin: auto;
-    }
+
+    /* ----- Project Cards ----- */
     .project {
-      background: #ffffff;
-      padding: 20px;
-      margin-top: 20px;
-      border-radius: 8px;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+      background: linear-gradient(135deg, #ffecd2, #fcb69f);
+      border-radius: 20px;
+      padding: 30px;
+      margin: 30px 0;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+      transform: translateY(50px);
+      opacity: 0;
+      animation: fadeInUp 0.8s forwards;
+      transition: transform 0.3s, box-shadow 0.3s;
     }
-    .project h3 {
-      margin-top: 0;
-      color: #111827;
+    .project:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 25px 50px rgba(0,0,0,0.35);
     }
-    .project ul {
-      padding-left: 20px;
-    }
+    .project:nth-child(1) { animation-delay: 0.5s; }
+    .project:nth-child(2) { animation-delay: 0.8s; }
+    .project:nth-child(3) { animation-delay: 1.1s; }
+    .project h3 { color: #ff512f; margin-bottom: 10px; }
+    .project ul { padding-left: 20px; margin-top: 10px; }
+    .project li { margin-bottom: 5px; }
+
+    /* ----- Buttons ----- */
     .project a {
       display: inline-block;
-      margin-top: 10px;
-      color: #2563eb;
+      margin-top: 20px;
+      padding: 12px 25px;
+      background: linear-gradient(90deg, #ff512f, #dd2476, #ff512f);
+      color: #fff;
+      font-weight: 600;
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(255,81,47,0.5);
       text-decoration: none;
-      font-weight: bold;
+      transition: all 0.3s ease;
+      animation: pulse 2s infinite;
     }
+    .project a:hover {
+      transform: scale(1.1) rotate(-2deg);
+      box-shadow: 0 0 30px rgba(255,81,47,0.8);
+    }
+
+    /* ----- Note ----- */
     .note {
-      background: #eef2ff;
-      padding: 15px;
-      border-left: 5px solid #4f46e5;
-      margin-top: 30px;
-      border-radius: 6px;
-      font-size: 14px;
+      text-align:center;
+      background: rgba(255,255,255,0.1);
+      padding: 25px;
+      border-radius: 20px;
+      font-size: 15px;
+      color: #fff;
+      box-shadow: 0 0 15px rgba(255,255,255,0.5);
+      animation: fadeIn 1s ease-out 1.5s forwards;
+      opacity: 0;
+    }
+
+    /* ----- Animations ----- */
+    @keyframes fadeInDown { 0% { opacity:0; transform: translateY(-50px);} 100% { opacity:1; transform: translateY(0);} }
+    @keyframes fadeInUp { 0% { opacity:0; transform: translateY(50px);} 100% { opacity:1; transform: translateY(0);} }
+    @keyframes fadeIn { 0% { opacity:0;} 100% { opacity:1;} }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 15px rgba(255,81,47,0.5);}
+      50% { box-shadow: 0 0 35px rgba(255,81,47,0.9);}
+      100% { box-shadow: 0 0 15px rgba(255,81,47,0.5);}
     }
   </style>
 </head>
 <body>
+  <!-- ----- Particles ----- -->
+  <div id="particles"></div>
+
   <div class="container">
     <h1>Rupasri Darsi</h1>
-    <p><strong>Project Portfolio</strong> | Computer Science Graduate</p>
+    <p class="subtitle">Project Portfolio | Computer Science Graduate</p>
 
     <h2>Academic & Internship Projects</h2>
 
@@ -74,7 +154,7 @@
         <li>Built prediction models using Python</li>
         <li>Validated model accuracy and documented findings</li>
       </ul>
-      <a href="projects/Natural_Gas_Price_Prediction/Project_Report.pdf" target="_blank">📄 View Project Report</a>
+      <a href="https://github.com/rupasri-1222/project-portfolio/raw/main/projects/Natural_Gas_Price_Prediction/Project_Report.pdf.pdf" download>📥 Download Report</a>
     </div>
 
     <div class="project">
@@ -86,7 +166,7 @@
         <li>Identified trends and improvement areas</li>
         <li>Prepared summary reports and visual insights</li>
       </ul>
-      <a href="projects/Airline_Passenger_Satisfaction/Project_Report.pdf" target="_blank">📄 View Project Report</a>
+      <a href="https://github.com/rupasri-1222/project-portfolio/raw/main/projects/Airline_Passenger_Satisfaction/Project_Report.pdf.pdf" download>📥 Download Report</a>
     </div>
 
     <div class="project">
@@ -98,13 +178,28 @@
         <li>Optimized decision-making for pond status monitoring</li>
         <li>Evaluated system performance and accuracy</li>
       </ul>
-      <a href="projects/Social_Spider_Optimization_Aqua_Pond/Project_Report.pdf" target="_blank">📄 View Project Report</a>
+      <a href="https://github.com/rupasri-1222/project-portfolio/raw/main/projects/Social_Spider_Optimization_Aqua_Pond/Project_Report.pdf.pdf" download>📥 Download Report</a>
     </div>
 
     <div class="note">
-      <strong>Note:</strong> This portfolio contains project reports, documentation, and supporting materials. All files are organized by project for easy review.
+      Click the buttons to download project reports. All files are organized for easy review.
     </div>
-
   </div>
+
+  <!-- ----- JS: Floating Particles ----- -->
+  <script>
+    const numParticles = 40;
+    const particlesContainer = document.getElementById("particles");
+
+    for(let i=0;i<numParticles;i++){
+      let p = document.createElement("div");
+      p.className = "particle";
+      p.style.width = p.style.height = Math.random() * 15 + 10 + "px";
+      p.style.left = Math.random() * window.innerWidth + "px";
+      p.style.top = Math.random() * window.innerHeight + "px";
+      p.style.animationDuration = 15 + Math.random()*10 + "s";
+      particlesContainer.appendChild(p);
+    }
+  </script>
 </body>
 </html>
